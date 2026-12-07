@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#24171b">
+<title>VOWLEE Studio | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-wrap{max-width:1200px;margin:auto;padding:60px 22px 100px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.admin-panel{background:#fffdfa;border:1px solid #eadbd4;padding:clamp(22px,4vw,42px);margin-top:28px;box-shadow:0 14px 38px #24171b0c}.admin-login{max-width:520px;margin:40px auto}.admin-login input{width:100%;padding:15px;border:1px solid #d9cfc2;margin:12px 0 20px}.admin-status{padding:13px;background:#f5ece5;border-left:3px solid #bd8d58;margin-top:15px;line-height:1.6;font-size:13px}.order-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}.order-table th,.order-table td{padding:14px 10px;border-bottom:1px solid #eadbd4;text-align:left;vertical-align:top}.order-table th{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#806b6a}.order-table select{padding:8px;border:1px solid #d9cfc2;background:#fffdfa}.photo-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.photo-list a{display:block;border:1px solid #bd8d58;padding:6px 9px;font-size:11px}.order-meta{color:#7f6d6c;font-size:11px;line-height:1.8}.hidden{display:none!important}.admin-actions{display:flex;gap:12px;flex-wrap:wrap}.admin-actions button{cursor:pointer}@media(max-width:760px){.order-table,.order-table tbody,.order-table tr,.order-table td{display:block;width:100%}.order-table thead{display:none}.order-table tr{border:1px solid #eadbd4;margin:15px 0;padding:8px}.order-table td{border:0;padding:8px}.order-table td:before{content:attr(data-label);display:block;font-size:9px;letter-spacing:1px;color:#8c7773;text-transform:uppercase;margin-bottom:4px}}
+</style>
+</head>
+<body><div id="site-header"></div>
+<main class="admin-wrap">
+<div class="admin-top"><div><p class="eyebrow">PRIVATE BUSINESS WORKSPACE</p><h1 style="font-size:clamp(38px,6vw,64px);margin:10px 0">VOWLEE <em>Studio.</em></h1><p class="section-copy">Customer orders, uploaded photographs and order status.</p></div><div class="admin-actions"><button id="refreshBtn" class="btn dark-btn hidden" type="button">Refresh orders ↻</button><button id="logoutBtn" class="btn hidden" type="button">Sign out</button></div></div>
+<section id="loginPanel" class="admin-panel admin-login"><p class="eyebrow">ADMIN SIGN IN</p><h2>Welcome back.</h2><p class="section-copy">A secure sign-in link will be sent to the registered VOWLEE admin email.</p><form id="loginForm"><label>Email address<input id="adminEmail" type="email" required value="massjayahari@gmail.com" autocomplete="email"></label><button class="btn dark-btn" type="submit">Send secure login link ↗</button></form><div id="loginStatus" class="admin-status" role="status">Only the registered VOWLEE admin account can view customer records and private photos.</div></section>
+<section id="dashboardPanel" class="admin-panel hidden"><div class="admin-top"><div><p class="eyebrow">ORDER MANAGEMENT</p><h2>Recent orders</h2><p id="adminIdentity" class="section-copy"></p></div><div><span class="eyebrow">PRIVATE STORAGE · PHOTO ACCESS</span></div></div><div id="dashboardStatus" class="admin-status" role="status"></div><div style="overflow-x:auto"><table class="order-table"><thead><tr><th>Order</th><th>Customer</th><th>Celebration</th><th>Package</th><th>Photos</th><th>Status</th></tr></thead><tbody id="ordersBody"></tbody></table></div></section>
+</main><div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js"></script><script src="admin.js"></script>
+</body></html>
